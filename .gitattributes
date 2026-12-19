@@ -1,0 +1,7 @@
+# Keep line endings identical in the repository and every checkout so
+# tests and tools that rely on exact bytes behave the same everywhere.
+* text=auto eol=lf
+
+*.png binary
+*.ico binary
+*.gguf binary

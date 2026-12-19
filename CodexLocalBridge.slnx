@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CodexLocalBridge.Core/CodexLocalBridge.Core.csproj" />
+    <Project Path="src/CodexLocalBridge.Host/CodexLocalBridge.Host.csproj" />
+    <Project Path="src/CodexLocalBridge.Management/CodexLocalBridge.Management.csproj" />
+    <Project Path="src/CodexLocalBridge.Windows/CodexLocalBridge.Windows.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CodexLocalBridge.Tests/CodexLocalBridge.Tests.csproj" />
+  </Folder>
+</Solution>

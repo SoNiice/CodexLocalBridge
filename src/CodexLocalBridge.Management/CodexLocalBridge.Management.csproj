@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <InternalsVisibleTo Include="CodexLocalBridge.Host" />
+    <InternalsVisibleTo Include="CodexLocalBridge" />
+    <InternalsVisibleTo Include="CodexLocalBridge.Tests" />
+    <PackageReference Include="YamlDotNet" />
+  </ItemGroup>
+</Project>

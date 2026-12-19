@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <InternalsVisibleTo Include="CodexLocalBridge.Host" />
+    <InternalsVisibleTo Include="CodexLocalBridge.Tests" />
+  </ItemGroup>
+</Project>

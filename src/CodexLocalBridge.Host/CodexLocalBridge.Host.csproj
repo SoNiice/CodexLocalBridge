@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="../CodexLocalBridge.Core/CodexLocalBridge.Core.csproj" />
+    <ProjectReference Include="../CodexLocalBridge.Management/CodexLocalBridge.Management.csproj" />
+    <InternalsVisibleTo Include="CodexLocalBridge" />
+    <InternalsVisibleTo Include="CodexLocalBridge.Tests" />
+    <Content Update="appsettings.json;wwwroot/**/*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

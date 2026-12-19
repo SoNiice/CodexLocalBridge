@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AssemblyName>CodexLocalBridge</AssemblyName>
+    <RootNamespace>CodexLocalBridge.Windows</RootNamespace>
+    <ApplicationIcon>Tray/bridge.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../CodexLocalBridge.Host/CodexLocalBridge.Host.csproj" />
+    <ProjectReference Include="../CodexLocalBridge.Management/CodexLocalBridge.Management.csproj" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <EmbeddedResource Include="Tray/bridge.ico" LogicalName="CodexLocalBridge.Windows.bridge.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <DashboardAsset Include="../CodexLocalBridge.Host/wwwroot/**/*" />
+  </ItemGroup>
+  <Target Name="CopyDashboardToOutput" AfterTargets="Build">
+    <Copy SourceFiles="@(DashboardAsset)" DestinationFiles="@(DashboardAsset->'$(TargetDir)wwwroot/%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="../CodexLocalBridge.Host/appsettings.json" DestinationFolder="$(TargetDir)" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="CopyDashboardToPublish" AfterTargets="Publish">
+    <Copy SourceFiles="@(DashboardAsset)" DestinationFiles="@(DashboardAsset->'$(PublishDir)wwwroot/%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="../CodexLocalBridge.Host/appsettings.json" DestinationFolder="$(PublishDir)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>
